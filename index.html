@@ -158,7 +158,21 @@ audio.onpause=()=>document.getElementById('btnP').innerText='▶';
 function updateUI(){const ui=document.getElementById('playlist-ui');ui.innerHTML='';playlist.forEach((s,i)=>{const li=document.createElement('li');li.textContent=s.name;if(i===songIdx)li.className='active-song';li.onclick=()=>{songIdx=i;loadSong();playSong()};ui.appendChild(li)})}
 const stars=document.getElementById('stars-container');
 for(let i=0;i<45;i++){const s=document.createElement('div');s.className='star';const size=Math.random()*4+2+'px';s.style.width=size;s.style.height=size;s.style.left=Math.random()*100+'vw';s.style.top='-10vh';s.style.animationDuration=Math.random()*5+4+'s';s.style.animationDelay=Math.random()*5+'s';stars.appendChild(s)}
-function abrirPerfil(){const landing=document.getElementById('landing-page');landing.style.opacity='0';landing.style.visibility='hidden';setTimeout(()=>{landing.style.display='none';const page=document.getElementById('profile-page');page.style.display='flex';requestAnimationFrame(()=>page.style.opacity='1')},800);}
+function abrirPerfil(){
+  // Inicia a primeira música diretamente no clique do ENTER,
+  // aproveitando a interação do usuário para permitir a reprodução.
+  loadSong();
+  playSong();
+  const landing=document.getElementById('landing-page');
+  landing.style.opacity='0';
+  landing.style.visibility='hidden';
+  setTimeout(()=>{
+    landing.style.display='none';
+    const page=document.getElementById('profile-page');
+    page.style.display='flex';
+    requestAnimationFrame(()=>page.style.opacity='1');
+  },800);
+}
 function tab(id,btn){document.querySelectorAll('.content-section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('nav .nav-btn').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active')}
 function togglePlayer(){const m=document.getElementById('music-modal');m.style.display=m.style.display==='block'?'none':'block';if(!document.getElementById('playlist-ui').children.length)updateUI()}
 function abrirZoom(){document.getElementById('img-zoomed').src='https://i.imgur.com/Z8OtVir.jpeg';document.getElementById('zoom-modal').style.display='flex'}
